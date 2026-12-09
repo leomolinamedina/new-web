@@ -1,0 +1,66 @@
+@charset "UTF-8";
+
+/*
+ * Hover.css (http://ianlunn.github.io/Hover/)
+ * Version: 2.3.2
+ * Author: Ian Lunn @IanLunn
+ * Author URL: http://ianlunn.co.uk/
+ * Github: https://github.com/IanLunn/Hover
+
+ * Hover.css Copyright Ian Lunn 2017. Generated with Sass.
+ */
+
+/* Underline from center personalizado */
+
+.wu-underline-from-center {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    overflow: hidden;
+
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    transform: perspective(1px) translateZ(0);
+
+    &::before {
+        position: absolute;
+        content: "";
+        height: 2px;
+        z-index: -1;
+        left: 50%;
+        right: 50%;
+        bottom: 0;
+        background: steelblue;
+
+        transition-property: left, right;
+        transition-duration: 0.3s;
+        transition-timing-function: ease-out;
+    }
+
+    &:hover {
+        outline-width: 0;
+        color: steelblue;
+    }
+
+    &:hover::before,
+    &:focus::before,
+    &:active::before {
+        left: 0;
+        right: 0;
+    }
+}
+
+/* 
+    --- Clase de pruebas para la librería Hover.css
+*/
+
+.hover-css {
+    width: 16rem;
+    height: 9rem;
+    background-color: lime;
+
+    background-image: var(--galeria-1--thumb);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}

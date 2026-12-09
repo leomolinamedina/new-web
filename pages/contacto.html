@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!-- Juego de caracteres de casi todos los idiomas humanos (incluidos ñ, tildes ...) -->
+        <meta charset="utf-8" />
+        <!-- Escala inicial y renderizado _responsive_ por el ancho del dispositivo -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Compatibilidad con Microsoft Explorer -->
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <!-- Indéxame NO y sígueme NO -->
+        <meta name="robots" content="noIndex, noFollow" />
+        <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1304, Elaboración de Plantillas y formularios" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+        <!-- Hover.css de ianlunn.github.io -->
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../assets/css/vars.css" />
+        <link rel="stylesheet" href="../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../assets/css/images.css" />
+        <link rel="stylesheet" href="../assets/css/carrousel.css" />
+
+        <link rel="stylesheet" href="../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../assets/css/menu.css" />
+        <link rel="stylesheet" href="../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../assets/css/estilos.css" />
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Plantillas y formularios | Contacto</title>
+    </head>
+
+    <body>
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section>
+                <header class="img-before portada">
+                    <h2>Contacta con nosotros</h2>
+                </header>
+                <article>
+                    <h3>Formulario de contacto</h3>
+                    <form action="enviado.html" method="get" enctype="multipart/form-data" class="form" id="form">
+                        <fieldset>
+                            <legend>Datos Personales</legend>
+                            <ul>
+                                <li>
+                                    <label for="name">Nombre</label>
+                                    <input type="text" name="name" id="name" placeholder="Tu nombre" required />
+                                </li>
+                                <li>
+                                    <label for="email">E-mail</label>
+                                    <input type="email" name="email" id="email" placeholder="Correo electrónico" required />
+                                </li>
+                                <li>
+                                    <label for="tfno">Teléfono</label>
+                                    <input type="tel" name="tfno" id="tfno" placeholder="Teléfono" />
+                                </li>
+                                <li>
+                                    <label for="edad">Edad</label>
+                                    <input type="number" name="edad" id="edad" placeholder="Tu edad" />
+                                </li>
+                                <li>
+                                    <input type="radio" name="coche" id="coche-si" value="Si" />
+                                    <label for="coche-si">Coche propio Si</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="coche" id="coche-no" value="No" />
+                                    <label for="coche-no">Coche propio No</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" name="acepto" id="acepto" required />
+                                    <label for="acepto">Acepto el tratamiento de mis datos personales</label>
+                                </li>
+                                <li>
+                                    <label for="mensaje">Tu mensaje</label>
+                                    <textarea name="menaje" id="mensaje" cols="30" rows="5" placeholder="Escribe tu mensaje aquí" required></textarea>
+                                </li>
+                            </ul>
+                        </fieldset>
+                        <p id="errores"></p>
+                        <ul class="enviar">
+                            <li>
+                                <input type="submit" value="Enviar" id="enviar" />
+                            </li>
+                            <li>
+                                <input type="reset" value="Borrar" />
+                            </li>
+                        </ul>
+                    </form>
+                </article>
+            </section>
+        </main>
+        <footer id="footer"></footer>
+        <script type="module" src="../assets/js/includes.html.js"></script>
+    </body>
+</html>

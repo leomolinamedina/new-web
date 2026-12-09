@@ -1,0 +1,185 @@
+:root {
+    /* 
+    -------------------------------------
+        --- Colores del sitio web ---
+    -------------------------------------
+    */
+
+    /* Branding colors */
+    --color-1: #aa3c39;
+    --color-2: #557714;
+    --color-3: #226666;
+    --color-4: #003133;
+
+    --bg-body: #fefefe;
+    --bg-footer: var(--color-4);
+    --bg-color--images: var(--color-4);
+
+    --bg-menu-nav: #fff;
+    --bg-menu-ul-rwd: #aa3c39;
+
+    --bg-menu-item: lime;
+
+    --bg-menu-item--hover: #ffffff33;
+    --bg-submenu: #226666;
+    --bg-submenu-rwd: #557714;
+
+    --bg-menu-label: #fff;
+    --bg-menu-label--checked: #fff;
+
+    --color-texto: #666;
+    --color-a: #557714;
+    --color-a--hover: #aa3c39;
+    --color-a-footer: #fff;
+
+    --color-menu-item: #557714;
+    --color-submenu-item: #fff;
+    --color-submenu-item--hover: lightgreen;
+    --color-menu-item-rwd: #fff;
+    --color-menu-item--hover: lightgreen;
+    --color-menu-item-rwd--hover: yellow;
+    --color-menu-label: #aa3c39;
+    --color-menu-label--checked: #226666;
+
+    --color-outline-offset: lime;
+
+    --border-color-menu-item: #fff;
+
+    --box-shadow-menu: 0 1px 2px #00000030;
+
+    /* 
+    ---------------------------
+        --- Maquetación ---
+    ---------------------------
+    */
+
+    --padding-body-xs: 4vw;
+    --padding-body-m: 7.5vw;
+    --padding-body-l: 10vw;
+
+    /* body > header */
+
+    --h-menu: 3.5rem;
+    --h-logo-header: 3rem;
+    --h-menu-items: 3rem;
+
+    /* body > nav */
+    /* body > main */
+    /* body > footer */
+
+    /* --h-menu: 3.5rem; */
+    --logo-h: 3rem;
+    --h-logo-header: 3rem;
+    --h-pepe: 3rem;
+
+    /* Queries */
+
+    /* Logo */
+    --marca-agua-h: 5rem;
+
+    --menu-bg: #1f2937;
+    --menu-bg-hover: #374151;
+    --menu-text: #ffffff;
+    --menu-accent: #fbbf24;
+    --menu-focus: #fbbf24;
+    --menu-padding: 0.75rem 1.25rem;
+
+    --ratio-galeria: 3/2;
+    /* --h-carrousel: 50vh; */
+    --ratio-carrousel: 3/2;
+
+    /* 
+    -------------------------------------
+        --- Variables Font Size ---
+    ------------------------------------
+    */
+
+    /* Fonts */
+    --font-size-m: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-s: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+
+    /* h2 */
+    --font-size-xxxl: clamp(1.5rem, 1.4rem + 1.5vw, 1.8rem);
+    /* h3 */
+    --font-size-xxl: clamp(1.4rem, 1.3rem + 1.5vw, 1.7rem);
+    /* h4 */
+    --font-size-xl: clamp(1.3rem, 1.2rem + 1.5vw, 1.6rem);
+    /* h5 */
+    --font-size-l: clamp(1.2rem, 1.1rem + 1.5vw, 1.5rem);
+    /* h6 */
+    /* --font-size-m */
+
+    /* Imágenes del sitio  */
+
+    /* --- Logo --- */
+
+    /* 
+    -----------------------------
+        --- Images URLs ---
+    -----------------------------
+    */
+
+    --logo-url: url("../svg/logo.svg");
+    --ratio-logo: 242/160;
+    --logo-ratio: 242/160;
+
+    --banner--origin: url("../img/banner-origin.webp");
+    --banner--large: url("../img/banner-large.webp");
+    --banner--medium: url("../img/banner-medium.webp");
+    --banner--thumb: url("../img/banner-thumb.webp");
+
+    --galeria-1--origin: url("../img/libertad-origin.webp");
+    --galeria-1--large: url("../img/libertad-large.webp");
+    --galeria-1--medium: url("../img/libertad-medium.webp");
+    --galeria-1--thumb: url("../img/libertad-thumb.webp");
+
+    --galeria-2--origin: url("../img/bilbao-origin.webp");
+    --galeria-2--large: url("../img/bilbao-large.webp");
+    --galeria-2--medium: url("../img/bilbao-medium.webp");
+    --galeria-2--thumb: url("../img/bilbao-thumb.webp");
+
+    --galeria-3--origin: url("../img/chicago-origin.webp");
+    --galeria-3--large: url("../img/chicago-large.webp");
+    --galeria-3--medium: url("../img/chicago-medium.webp");
+    --galeria-3--thumb: url("../img/chicago-thumb.webp");
+
+    --galeria-4--origin: url("../img/dome-origin.webp");
+    --galeria-4--large: url("../img/dome-large.webp");
+    --galeria-4--medium: url("../img/dome-medium.webp");
+    --galeria-4--thumb: url("../img/dome-thumb.webp");
+
+    --galeria-5--origin: url("../img/kuala-lumpur-origin.webp");
+    --galeria-5--large: url("../img/kuala-lumpur-large.webp");
+    --galeria-5--medium: url("../img/kuala-lumpur-medium.webp");
+    --galeria-5--thumb: url("../img/kuala-lumpur-thumb.webp");
+
+    --carrousel-1--thumb: url("https://pixfill.dev/300x200/3b82f6/ffffff");
+    --carrousel-1--medium: url("https://pixfill.dev/480x320/3b82f6/ffffff");
+    --carrousel-1--medium-large: url("https://pixfill.dev/768x512/3b82f6/ffffff");
+    --carrousel-1--large: url("https://pixfill.dev/1024x683/3b82f6/ffffff");
+    --carrousel-1--full: url("https://pixfill.dev/1920x1280/3b82f6/ffffff");
+
+    --carrousel-2--thumb: url("https://pixfill.dev/300x200/bdc011/ffffff");
+    --carrousel-2--medium: url("https://pixfill.dev/480x320/bdc011/ffffff");
+    --carrousel-2--medium-large: url("https://pixfill.dev/768x512/bdc011/ffffff");
+    --carrousel-2--large: url("https://pixfill.dev/1024x683/bdc011/ffffff");
+    --carrousel-2--full: url("https://pixfill.dev/1920x1280/bdc011/ffffff");
+
+    --carrousel-3--thumb: url("https://pixfill.dev/300x200/d265b5/ffffff");
+    --carrousel-3--medium: url("https://pixfill.dev/480x320/d265b5/ffffff");
+    --carrousel-3--medium-large: url("https://pixfill.dev/768x512/d265b5/ffffff");
+    --carrousel-3--large: url("https://pixfill.dev/1024x683/d265b5/ffffff");
+    --carrousel-3--full: url("https://pixfill.dev/1920x1280/d265b5/ffffff");
+
+    --carrousel-4--thumb: url("https://pixfill.dev/300x200/3711c0/ffffff");
+    --carrousel-4--medium: url("https://pixfill.dev/480x320/3711c0/ffffff");
+    --carrousel-4--medium-large: url("https://pixfill.dev/768x512/3711c0/ffffff");
+    --carrousel-4--large: url("https://pixfill.dev/1024x683/3711c0/ffffff");
+    --carrousel-4--full: url("https://pixfill.dev/1920x1280/3711c0/ffffff");
+
+    --carrousel-5--thumb: url("https://pixfill.dev/300x200/11c09d/ffffff");
+    --carrousel-5--medium: url("https://pixfill.dev/480x320/11c09d/ffffff");
+    --carrousel-5--medium-large: url("https://pixfill.dev/768x512/11c09d/ffffff");
+    --carrousel-5--large: url("https://pixfill.dev/1024x683/11c09d/ffffff");
+    --carrousel-5--full: url("https://pixfill.dev/1920x1280/11c09d/ffffff");
+}
