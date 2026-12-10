@@ -118,3 +118,7 @@ form.form p#errores.danger {
     display: block;
     color: tomato;
 }
+
+.error {
+    color: red;
+}
