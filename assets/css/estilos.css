@@ -87,7 +87,7 @@ body {
                 background-image: url("../svg/logo.svg");
                 background-repeat: no-repeat;
                 background-position: 50% 50%;
-                background-size: cover;
+                background-size: contain;
                 background-color: transparent;
                 background-attachment: scroll;
                 background-origin: border-box;

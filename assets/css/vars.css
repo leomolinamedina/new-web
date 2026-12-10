@@ -6,10 +6,10 @@
     */
 
     /* Branding colors */
-    --color-1: #aa3c39;
-    --color-2: #557714;
+    --color-1: #1e3a8a;
+    --color-2: #3b82f6;
     --color-3: #226666;
-    --color-4: #003133;
+    --color-4: #00103d;
 
     --bg-body: #fefefe;
     --bg-footer: var(--color-4);
@@ -32,9 +32,9 @@
     --color-a--hover: #aa3c39;
     --color-a-footer: #fff;
 
-    --color-menu-item: #557714;
+    --color-menu-item: #3b82f6;
     --color-submenu-item: #fff;
-    --color-submenu-item--hover: lightgreen;
+    --color-submenu-item--hover: #1e3a8a;
     --color-menu-item-rwd: #fff;
     --color-menu-item--hover: lightgreen;
     --color-menu-item-rwd--hover: yellow;

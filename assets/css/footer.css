@@ -78,7 +78,7 @@ body > footer {
                 background-image: url("../svg/logo.svg");
                 background-position: 50% 50%;
                 background-repeat: no-repeat;
-                background-size: cover;
+                background-size: contain;
 
                 @media (hover: hover) {
                     &:hover {
