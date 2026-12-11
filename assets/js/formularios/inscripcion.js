@@ -1,6 +1,6 @@
 /**
  * @file inscripcion.js
- * Validación del formulario de inscripción: #nombre, #apellidos, #telefono y #cp.
+ * Validación del formulario de inscripción (#form-inscripcion).
  * Es el único script que se carga desde inscripcion.html.
  *
  * - Muestra UN solo error (el primero) en <output id="errores">.
@@ -9,9 +9,11 @@
  *   Un campo opcional (sin required) que se deja vacío no se colorea.
  * - Se valida al enviar (submit) y al salir de cada campo (focusout).
  * - En el HTML, cada campo lleva una clase según su TIPO de validación:
- *   nombre y apellidos → class="validar-texto"     → validarTexto.js
- *   teléfono           → class="validar-telefono"  → validarTelefono.js
- *   código postal      → class="validar-cp"        → validarCp.js
+ *   nombre y apellidos      → class="validar-texto"    → validarTexto.js
+ *   teléfono                → class="validar-telefono" → validarTelefono.js
+ *   código postal           → class="validar-cp"       → validarCp.js
+ *   correo y repetir correo → class="validar-email"    → validarEmail.js
+ *   repetir correo          → class="validar-igual"    → validarIgual.js
  *
  * Las reglas de cada campo están en su propio archivo; los patrones y las
  * funciones pequeñas (leer, estaVacio…), en utils.js.
@@ -33,6 +35,8 @@
 import { validarTexto } from "./validar/validarTexto.js";
 import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
+import { validarEmail } from "./validar/validarEmail.js";
+import { validarIgual } from "./validar/validarIgual.js";
 import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
@@ -42,7 +46,7 @@ import { leer, estaVacio } from "./validar/utils.js";
 /**
  * Tabla que une cada clase del HTML con la función que la valida.
  * La función va SIN paréntesis: se guarda, no se ejecuta.
- * Las tres funciones llegan con import, que se resuelve antes de ejecutar
+ * Las funciones llegan con import, que se resuelve antes de ejecutar
  * nada: por eso la tabla ya puede usarlas aquí arriba.
  *
  * Para validar un campo nuevo: se escribe su archivo con una función que
@@ -54,6 +58,8 @@ const VALIDACIONES = [
     { clase: ".validar-texto", validar: validarTexto }, // #nombre, #apellidos
     { clase: ".validar-telefono", validar: validarTelefono }, // #telefono
     { clase: ".validar-cp", validar: validarCp }, // #cp
+    { clase: ".validar-email", validar: validarEmail }, // #email, #email2
+    { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
 ];
 
 /**
@@ -288,15 +294,14 @@ function comprobarFormulario(formulario, evento) {
 
 /**
  * Se ejecuta al salir de cualquier campo del formulario.
- * Valida solo el campo que se acaba de dejar, lo marca en verde o en rojo
- * y muestra o borra su mensaje.
+ * Valida solo el campo que se acaba de dejar (comprobarCampo) y los que
+ * dependen de él (revalidarDependientes).
  *
  * @param {FocusEvent} evento - Evento focusout; evento.target es el campo que se deja.
  * @returns {void}
  */
 function comprobarCampoAlSalir(evento) {
     const campo = evento.target;
-    let mensaje;
 
     if (enfocandoPorError) {
         return; // el foco lo ha movido el submit: no tocar el error
@@ -306,13 +311,62 @@ function comprobarCampoAlSalir(evento) {
         return; // el campo no tiene validación
     }
 
-    mensaje = errorDeCampo(campo);
+    comprobarCampo(campo);
+    revalidarDependientes(campo);
+}
+
+/**
+ * Valida UN campo, lo marca en verde o en rojo y muestra o borra su mensaje.
+ *
+ * @param {HTMLElement} campo - Campo que se valida.
+ * @returns {void}
+ */
+function comprobarCampo(campo) {
+    const mensaje = errorDeCampo(campo);
+
     marcarCampo(campo, mensaje);
 
     if (mensaje === "") {
         limpiarError(campo);
     } else {
         mostrarError(campo, mensaje);
+    }
+}
+
+/**
+ * Vuelve a validar los campos que dependen de otro cuando este cambia.
+ * Un campo depende de otro si lo nombra en data-igual:
+ * #email2 (data-igual="email") y #password2 (data-igual="password").
+ *
+ * Ejemplo: se escribe #email2 igual que #email (verde) y después se cambia
+ * #email. Ahora #email2 ya no coincide: tiene que pasar a rojo.
+ *
+ * - Solo se revalidan los que ya tienen color: el usuario ya pasó por ellos.
+ * - Su mensaje solo se muestra si #errores está vacío, para no tapar el
+ *   error del campo que se acaba de dejar.
+ *
+ * @param {HTMLElement} campo - Campo que acaba de cambiar.
+ * @returns {void}
+ */
+function revalidarDependientes(campo) {
+    const dependientes = document.querySelectorAll('[data-igual="' + campo.id + '"]');
+    const salida = document.querySelector("#errores");
+    let i;
+    let mensaje;
+
+    for (i = 0; i < dependientes.length; i++) {
+        if (!dependientes[i].hasAttribute("aria-invalid")) {
+            continue; // todavía no se ha pasado por él
+        }
+
+        mensaje = errorDeCampo(dependientes[i]);
+        marcarCampo(dependientes[i], mensaje);
+
+        if (mensaje === "") {
+            limpiarError(dependientes[i]);
+        } else if (salida.textContent === "") {
+            mostrarError(dependientes[i], mensaje);
+        }
     }
 }
 
