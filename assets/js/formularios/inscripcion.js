@@ -8,6 +8,10 @@
  *   El color de fondo (rojo o verde claro) lo pone formularios.css.
  *   Un campo opcional (sin required) que se deja vacío no se colorea.
  * - Se valida al enviar (submit) y al salir de cada campo (focusout).
+ * - Al enviar, avisa con el evento "validado" de cuántos campos tienen error
+ *   (lo usa el juego marioValidaciones; si no está, no pasa nada).
+ *   Al salir de un campo vacío por el que solo se ha pasado, no se marca:
+ *   los campos obligatorios vacíos se avisan al pulsar Enviar.
  * - En el HTML, cada campo lleva una clase según su TIPO de validación:
  *   nombre y apellidos      → class="validar-texto"    → validarTexto.js
  *   teléfono                → class="validar-telefono" → validarTelefono.js
@@ -37,6 +41,7 @@ import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
 import { validarEmail } from "./validar/validarEmail.js";
 import { validarIgual } from "./validar/validarIgual.js";
+import { validarPassword } from "./validar/validarPassword.js";
 import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
@@ -60,6 +65,7 @@ const VALIDACIONES = [
     { clase: ".validar-cp", validar: validarCp }, // #cp
     { clase: ".validar-email", validar: validarEmail }, // #email, #email2
     { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
+    { clase: ".validar-password", validar: validarPassword }, // #password, #password2
 ];
 
 /**
@@ -152,6 +158,51 @@ function buscarPrimerError(formulario) {
     }
 
     return null;
+}
+
+/**
+ * Cuenta cuántos campos del formulario tienen error.
+ * No marca ni muestra nada: solo cuenta.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se comprueba.
+ * @returns {number} Número de campos con error.
+ * @example
+ * // nombre, apellidos y teléfono vacíos (obligatorios)
+ * contarErrores(formulario); // 3
+ */
+function contarErrores(formulario) {
+    const campos = formulario.querySelectorAll('[class*="validar-"]');
+    let i;
+    let total = 0;
+
+    for (i = 0; i < campos.length; i++) {
+        if (tieneValidacion(campos[i]) && errorDeCampo(campos[i]) !== "") {
+            total = total + 1;
+        }
+    }
+
+    return total;
+}
+
+/**
+ * Lanza el evento "validado" en el formulario, con el resultado del envío:
+ * - detail.errores → cuántos campos tienen error;
+ * - detail.campo   → el primer campo con error, o null si no hay ninguno.
+ *
+ * Es un evento propio (CustomEvent): quien quiera enterarse lo escucha con
+ * formulario.addEventListener("validado", …). Lo escucha el juego.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se ha validado.
+ * @param {{campo: HTMLInputElement, mensaje: string} | null} error - Primer error, o null.
+ * @returns {void}
+ */
+function anunciarValidacion(formulario, error) {
+    const detalle = {
+        errores: contarErrores(formulario),
+        campo: error === null ? null : error.campo,
+    };
+
+    formulario.dispatchEvent(new CustomEvent("validado", { detail: detalle }));
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -274,6 +325,7 @@ function enfocarCampo(campo) {
  * Busca el primer error de todo el formulario:
  * - si no hay ninguno, borra el mensaje y deja que el formulario se envíe;
  * - si hay uno, frena el envío, muestra el mensaje y lleva el cursor al campo.
+ * En los dos casos avisa del resultado con el evento "validado".
  *
  * @param {HTMLFormElement} formulario - Formulario que se envía.
  * @param {SubmitEvent} evento - Evento submit.
@@ -284,18 +336,25 @@ function comprobarFormulario(formulario, evento) {
 
     if (error === null) {
         limpiarTodo();
+        anunciarValidacion(formulario, error);
         return; // sin errores: el formulario se envía
     }
 
     evento.preventDefault(); // hay un error: el formulario no se envía
     mostrarError(error.campo, error.mensaje);
     enfocarCampo(error.campo);
+    anunciarValidacion(formulario, error);
 }
 
 /**
  * Se ejecuta al salir de cualquier campo del formulario.
  * Valida solo el campo que se acaba de dejar (comprobarCampo) y los que
  * dependen de él (revalidarDependientes).
+ *
+ * Un campo vacío que todavía no tiene color NO se valida: el usuario solo
+ * ha pasado por él (con Tab o volviendo a corregir otro campo). Que es
+ * obligatorio se le avisa al pulsar Enviar. Si ya tenía color (lo había
+ * rellenado y lo ha borrado), sí se valida y pasa a rojo.
  *
  * @param {FocusEvent} evento - Evento focusout; evento.target es el campo que se deja.
  * @returns {void}
@@ -309,6 +368,10 @@ function comprobarCampoAlSalir(evento) {
 
     if (!tieneValidacion(campo)) {
         return; // el campo no tiene validación
+    }
+
+    if (estaVacio(leer(campo)) && !campo.hasAttribute("aria-invalid")) {
+        return; // se ha pasado por él sin escribir: se avisará al pulsar Enviar
     }
 
     comprobarCampo(campo);
